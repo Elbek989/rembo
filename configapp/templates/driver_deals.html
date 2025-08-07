@@ -1,0 +1,16 @@
+{% for deal in deals %}
+    <div>
+        <p>Mijoz: {{ deal.client.username }}</p>
+        <p>Masofa: {{ deal.distance }} km</p>
+        <p>Narx: {{ deal.total_price }} so'm</p>
+
+        {% if not deal.is_accepted %}
+            <form method="post" action="{% url 'accept_deal' deal.id %}">
+                {% csrf_token %}
+                <button type="submit">Qabul qilish</button>
+            </form>
+        {% else %}
+            <p><strong>✅ Qabul qilingan</strong></p>
+        {% endif %}
+    </div>
+{% endfor %}

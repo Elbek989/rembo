@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Clients List{% endblock %}
+
+{% block content %}
+<h2>Clients ro'yxati</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Phone</th>
+            <th>Distance</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for client in clients %}
+        <tr>
+            <td>{{ client.id }}</td>
+            <td>{{ client.username }}</td>
+            <td>{{ client.phone }}</td>
+            <td>{{ client.distance }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">Hech qanday klient topilmadi.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{% url 'add_client' %}" class="btn btn-primary">Yangi Client qo'shish</a>
+
+{% endblock %}

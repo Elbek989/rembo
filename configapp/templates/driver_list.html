@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Driverlar ro'yxati{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Driverlar ro'yxati</h2>
+
+    {% if drivers %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Ism (Username)</th>
+                        <th>Telefon</th>
+                        <th>Manzil</th>
+                        <th>Taksi Toifasi</th>
+                        <th>Avtomobil</th>
+                        <th>Avto raqami</th>
+                        <th>Yo'l haqi (Narx)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for driver in drivers %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ driver.username }}</td>
+                        <td>{{ driver.phone }}</td>
+                        <td>{{ driver.address }}</td>
+                        <td>{{ driver.taxy_cat.cat }}</td>
+                        <td>{{ driver.car }}</td>
+                        <td>{{ driver.car_number }}</td>
+                        <td>{{ driver.price }} $per/km</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>Hozircha hech qanday driver mavjud emas.</p>
+    {% endif %}
+</div>
+{% endblock %}

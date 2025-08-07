@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Bosh sahifa{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Welcome to MyTaxi</h1>
+
+<h3>Register</h3>
+<div class="mb-4">
+  <a href="{% url 'add_driver' %}" class="btn btn-primary me-2">Register as Driver</a>
+  <a href="{% url 'add_client' %}" class="btn btn-primary">Register as Client</a>
+</div>
+
+<h3>Log in</h3>
+<div class="mb-4">
+  <a href="{% url 'login' %}" class="btn btn-dark">Login as Admin</a>
+
+  <a href="{% url 'login' %}?role=driver" class="btn btn-secondary me-2">Log in as Driver</a>
+  <a href="{% url 'login' %}?role=client" class="btn btn-secondary">Log in as Client</a>
+</div>
+{% endblock %}

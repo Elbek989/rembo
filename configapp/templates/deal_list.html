@@ -1,0 +1,13 @@
+{% for deal in deals %}
+    <div>
+        <p>Haydovchi: {{ deal.driver.username }}</p>
+        <p>Masofa: {{ deal.distance }} km</p>
+        <p>Status:
+            {% if deal.is_accepted %}
+                <strong>✅ Haydovchi buyurtmani qabul qildi</strong>
+            {% else %}
+                ⏳ Kutilyapti...
+            {% endif %}
+        </p>
+    </div>
+{% endfor %}

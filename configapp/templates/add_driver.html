@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Driver{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Add New Driver</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">Save Driver</button>
+    </form>
+</div>
+{% endblock %}
