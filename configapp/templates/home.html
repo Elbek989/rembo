@@ -13,9 +13,9 @@
 
 <h3>Log in</h3>
 <div class="mb-4">
-  <a href="{% url 'login' %}" class="btn btn-dark">Login as Admin</a>
+  <a href="/admin/login/" class="btn btn-dark">Login as Admin</a>
 
-  <a href="{% url 'login' %}?role=driver" class="btn btn-secondary me-2">Log in as Driver</a>
+  <a href="{% url 'driver_login' %}?role=driver" class="btn btn-secondary me-2">Log in as Driver</a>
   <a href="{% url 'login' %}?role=client" class="btn btn-secondary">Log in as Client</a>
 </div>
 {% endblock %}

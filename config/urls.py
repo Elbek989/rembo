@@ -21,6 +21,7 @@ from django.urls import path, include
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('',include('configapp.urls')),
+    path('admin/', admin.site.urls),
 ]
 '''
 TAXI loyihas, bu loyhada taxichi,taxi_cat, shartnoma va klient

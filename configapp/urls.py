@@ -19,5 +19,6 @@ urlpatterns = [
 
 
 
+
     path('deal/add/', views.add_deal, name='add_deal'),
 ]
